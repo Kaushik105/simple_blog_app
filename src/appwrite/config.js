@@ -78,7 +78,7 @@ export class Service {
     }
   }
 
-  async listDocuments(queries = [Query.equal("status", "active")]) {
+  async getPosts(queries = [Query.equal("status", "active")]) {
     try {
       return this.databases.listDocuments(
         conf.appwriteDatabaseId,
