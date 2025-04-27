@@ -8,7 +8,8 @@ export class AuthService {
   constructor() {
     this.client
       .setEndpoint(conf.appwriteUrl)
-      .setProject(conf.appwriteProjectId);
+      .setProject(conf.appwriteProjectId)
+      .setSession("current");
     this.account = new Account(this.client);
   }
 
@@ -43,7 +44,7 @@ export class AuthService {
     try {
       return await this.account.get();
     } catch (err) {
-        throw err  
+        return null
     }
   }
 
