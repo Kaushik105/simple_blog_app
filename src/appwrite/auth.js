@@ -4,12 +4,10 @@ import { Client, Account, ID } from "appwrite";
 export class AuthService {
   client = new Client();
   account;
-
   constructor() {
     this.client
       .setEndpoint(conf.appwriteUrl)
-      .setProject(conf.appwriteProjectId)
-      .setSession("current");
+      .setProject(conf.appwriteProjectId);
     this.account = new Account(this.client);
   }
 
@@ -32,27 +30,27 @@ export class AuthService {
     }
   }
 
-  async login({email, password}){
+  async login({ email, password }) {
     try {
-        return await this.account.createEmailPasswordSession(email, password)
+      return await this.account.createEmailPasswordSession(email, password);
     } catch (error) {
-        throw error
+      throw error;
     }
   }
 
-  async getCurrentUser(){
+  async getCurrentUser() {
     try {
       return await this.account.get();
     } catch (err) {
-        return null
+      return null;
     }
   }
 
-  async logout(){
+  async logout() {
     try {
-        await this.account.deleteSession()
+      await this.account.deleteSessions();
     } catch (error) {
-        throw error
+      throw error;
     }
   }
 }

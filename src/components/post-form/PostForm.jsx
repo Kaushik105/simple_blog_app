@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { data, useNavigate } from "react-router-dom";
-import appWriteService from "../../appwrite/config";
+import appwriteService from "../../appwrite/config";
 import { Button, Input, RTE, Select } from "../";
 import { useSelector } from "react-redux";
 
@@ -18,63 +18,72 @@ function PostForm({ post }) {
   const navigate = useNavigate();
   const userData = useSelector((state) => state.auth.userData);
 
-  const submit = async () => {
+  const submit = async (data) => {
+    
     if (post) {
       const file = data.image[0]
-        ? await appWriteService.uploadFile(data.image[0])
-        : null;
-
+      ? await appwriteService.uploadFile(data.image[0])
+      : null;
+      
       if (file) {
-        await appWriteService.deleteFile(post.featuredImage);
+        await appwriteService.deleteFile(post.featuredImage);
       }
-
-      const dbPost = await appWriteService.updatePost(post.$id, {
+      
+      const dbPost = await appwriteService.updatePost(post.$id, {
         ...data,
         featuredImage: file ? file : undefined,
       });
-
+      
       if (dbPost) {
         navigate(`/post/${dbPost.$id}`);
       }
     } else {
-      const file = await appWriteService.uploadFile(data.image[0]);
-
-      if (file) {
-        const fileId = file.$id;
-        data.featuredImage = fileId;
-        const dbpost = await appWriteService.createPost({
-          ...data,
-          userId: userData.$id,
-        });
-
-        if (dbpost) {
-          navigate(`/post/${dbpost.$id}`);
+      console.log(data.image[0]);
+      try {
+        const file = await appwriteService.uploadFile(data.image[0]);
+        if (file) {
+          console.log(file);
+          const fileId = file.$id;
+          data.featuredImage = fileId;
+          const dbpost = await appwriteService.createPost({
+            ...data,
+            userId: userData.$id,
+          });
+          
+          console.log(dbpost);
+          if (dbpost) {
+            navigate(`/post/${dbpost.$id}`);
+          }
         }
+      } catch (error) {
+        throw error
       }
+
     }
   };
 
-  const slugTransform = useCallback((value) => { 
-    if(value && typeof value === 'string')
-        return value
+  const slugTransform = useCallback((value) => {
+    if (value && typeof value === "string")
+      return value
         .trim()
         .toLowerCase()
-        .replace(/^[a-zA-Z\d]+/g, '-')
-    return ''
-   })
+        .replace(/[^a-zA-Z0-9\d]/g, "-")
+        .replace(/-+/g, '-')
 
-   useEffect(() => {
-     const subscription = watch((value, {name}) => { 
-        if(name === "title"){
-            setValue("slug", slugTransform(value.title))
-        }
-      })
-   
-     return () => {
-       subscription.unsubscribe()
-     }
-   }, [watch, setValue, slugTransform])
-   
+    return "";
+  });
+
+  useEffect(() => {
+    const subscription = watch((value, { name }) => {
+      if (name === "title") {
+        setValue("slug", slugTransform(value.title));
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [watch, setValue, slugTransform]);
 
   return (
     <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">

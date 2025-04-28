@@ -18,7 +18,5 @@ export default function Protected({children, authentication = true}){
     }, [authStatus, navigate, authentication])
     
 
-    return(
-        <div>authLayout</div>
-    )
+    return loader ? <h1>Loading...</h1> : <>{children}</>
 }

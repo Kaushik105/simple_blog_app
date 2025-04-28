@@ -11,6 +11,7 @@ export default function RTE({name, control,label, defaultValue = ""}) {
         control={control}
         render={({ field: { onChange } }) => (
           <Editor
+            apiKey="k8cmb7tolif9a1r0epamypdzmp05zaab51hf1yii6lxi7zza"
             initialValue={defaultValue}
             init={{
               initialValue: defaultValue,

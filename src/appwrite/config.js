@@ -84,8 +84,6 @@ export class Service {
         conf.appwriteDatabaseId,
         conf.appwriteCollectionId,
         queries,
-        100,
-        0
       );
     } catch (error) {
       throw error;
@@ -95,6 +93,8 @@ export class Service {
   // file services
 
   async uploadFile(file) {
+    console.log(file);
+    
     try {
       return await this.bucket.createFile(
         conf.appwriteBucketId,
@@ -116,7 +116,7 @@ export class Service {
 
   getFilePreview(fileId){
     try {
-        return this.bucket.getFilePreview(
+        return this.bucket.getFileView(
             conf.appwriteBucketId,
             fileId,    
         )

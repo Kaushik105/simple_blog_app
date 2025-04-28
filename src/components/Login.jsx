@@ -12,6 +12,8 @@ function Login() {
   const dispatch = useDispatch();
   const { register, handleSubmit } = useForm();
   const login = async (data) => {
+    console.log(data);
+    
     setError("");
     try {
       const session = await authService.login(data);
