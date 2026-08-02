@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { data, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import appwriteService from "../../appwrite/config";
 import { Button, Input, RTE, Select } from "../";
 import { useSelector } from "react-redux";
@@ -39,26 +39,21 @@ function PostForm({ post }) {
       }
     } else {
       console.log(data.image[0]);
-      try {
-        const file = await appwriteService.uploadFile(data.image[0]);
-        if (file) {
-          console.log(file);
-          const fileId = file.$id;
-          data.featuredImage = fileId;
-          const dbpost = await appwriteService.createPost({
-            ...data,
-            userId: userData.$id,
-          });
-          
-          console.log(dbpost);
-          if (dbpost) {
-            navigate(`/post/${dbpost.$id}`);
-          }
+      const file = await appwriteService.uploadFile(data.image[0]);
+      if (file) {
+        console.log(file);
+        const fileId = file.$id;
+        data.featuredImage = fileId;
+        const dbpost = await appwriteService.createPost({
+          ...data,
+          userId: userData.$id,
+        });
+        
+        console.log(dbpost);
+        if (dbpost) {
+          navigate(`/post/${dbpost.$id}`);
         }
-      } catch (error) {
-        throw error
       }
-
     }
   };
 
@@ -71,7 +66,7 @@ function PostForm({ post }) {
         .replace(/-+/g, '-')
 
     return "";
-  });
+  }, []);
 
   useEffect(() => {
     const subscription = watch((value, { name }) => {

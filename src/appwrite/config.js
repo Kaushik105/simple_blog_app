@@ -15,11 +15,10 @@ export class Service {
   }
 
   async createPost({ title, slug, content, featuredImage, status, userId }) {
-    try {
-      return await this.databases.createDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug,
+    return await this.databases.createDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      slug,
         {
           title,
           content,
@@ -28,17 +27,13 @@ export class Service {
           userId,
         }
       );
-    } catch (error) {
-      throw error;
-    }
   }
 
   async updatePost(slug, { title, content, featuredImage, status }) {
-    try {
-      return await this.databases.updateDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug,
+    return await this.databases.updateDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      slug,
         {
           title,
           content,
@@ -46,83 +41,54 @@ export class Service {
           status,
         }
       );
-    } catch (error) {
-      throw error;
-    }
   }
 
   async deletePost(slug) {
-    try {
-      await this.databases.deleteDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug
-      );
+    await this.databases.deleteDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      slug
+    );
 
-      return true;
-    } catch (error) {
-      throw error;
-      return false;
-    }
+    return true;
   }
 
   async getPost(slug) {
-    try {
-      return this.databases.getDocument(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        slug
-      );
-    } catch (error) {
-      throw error;
-    }
+    return this.databases.getDocument(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      slug
+    );
   }
 
   async getPosts(queries = [Query.equal("status", "active")]) {
-    try {
-      return this.databases.listDocuments(
-        conf.appwriteDatabaseId,
-        conf.appwriteCollectionId,
-        queries,
-      );
-    } catch (error) {
-      throw error;
-    }
+    return this.databases.listDocuments(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      queries,
+    );
   }
 
   // file services
 
   async uploadFile(file) {
     console.log(file);
-    
-    try {
-      return await this.bucket.createFile(
-        conf.appwriteBucketId,
-        ID.unique(),
-        file
-      );
-    } catch (error) {
-      throw error;
-    }
+    return await this.bucket.createFile(
+      conf.appwriteBucketId,
+      ID.unique(),
+      file
+    );
   }
 
   async deleteFile(fileId) {
-    try {
-      return await this.bucket.deleteFile(conf.appwriteBucketId, fileId);
-    } catch (error) {
-      throw error;
-    }
+    return await this.bucket.deleteFile(conf.appwriteBucketId, fileId);
   }
 
   getFilePreview(fileId){
-    try {
-        return this.bucket.getFileView(
-            conf.appwriteBucketId,
-            fileId,    
-        )
-    } catch (error) {
-        throw error
-    }
+    return this.bucket.getFileView(
+        conf.appwriteBucketId,
+        fileId,    
+    )
   }
 }
 

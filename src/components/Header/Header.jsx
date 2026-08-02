@@ -36,21 +36,21 @@ function Header() {
   ];
 
   return (
-    <header className="py-3 shadow bg-gray-500">
+    <header className="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 bg-[#0b1121]/70 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20">
       <Container>
-        <nav className="flex">
-          <div className="mr-4">
-            <Link to="/">
-              <Logo width="70px" />
+        <nav className="flex items-center justify-between">
+          <div className="flex items-center">
+            <Link to="/" className="transition-transform hover:scale-105 duration-300">
+              <Logo />
             </Link>
           </div>
-          <ul className="flex ml-auto">
+          <ul className="flex items-center gap-4 ml-auto">
             {navItems.map((item) =>
               item.active ? (
                 <li key={item.name}>
                   <button
                     onClick={() => navigate(item.slug)}
-                    className="inline-bock px-6 py-2 duration-200 hover:bg-blue-100 rounded-full"
+                    className="inline-block px-5 py-2 font-medium text-sm text-slate-300 hover:text-white transition-all duration-300 hover:bg-white/10 rounded-full"
                   >
                     {item.name}
                   </button>
@@ -59,7 +59,7 @@ function Header() {
             )}
             {authStatus && (
               <li>
-                <LogoutBtn/>
+                <LogoutBtn />
               </li>
             )}
           </ul>

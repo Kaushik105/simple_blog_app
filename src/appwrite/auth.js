@@ -12,46 +12,34 @@ export class AuthService {
   }
 
   async createAccount({ email, password, name }) {
-    try {
-      const userAccount = await this.account.create(
-        ID.unique(),
-        email,
-        password,
-        name
-      );
+    const userAccount = await this.account.create(
+      ID.unique(),
+      email,
+      password,
+      name
+    );
 
-      if (userAccount) {
-        return userAccount;
-      } else {
-        return;
-      }
-    } catch (error) {
-      throw error;
+    if (userAccount) {
+      return userAccount;
+    } else {
+      return;
     }
   }
 
   async login({ email, password }) {
-    try {
-      return await this.account.createEmailPasswordSession(email, password);
-    } catch (error) {
-      throw error;
-    }
+    return await this.account.createEmailPasswordSession(email, password);
   }
 
   async getCurrentUser() {
     try {
       return await this.account.get();
-    } catch (err) {
+    } catch {
       return null;
     }
   }
 
   async logout() {
-    try {
-      await this.account.deleteSessions();
-    } catch (error) {
-      throw error;
-    }
+    await this.account.deleteSessions();
   }
 }
 
